@@ -1,0 +1,24 @@
+# Unity-generated data
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emory[Cc]aptures/
+/[Rr]ecordings/
+
+# IDE caches and Unity-generated project files
+/.idea/
+/.vs/
+*.csproj
+*.sln
+*.slnx
+*.unityproj
+*.user
+*.userprefs
+
+# Operating system metadata
+.DS_Store
+Thumbs.db
