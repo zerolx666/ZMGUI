@@ -7,6 +7,7 @@ using UnityEngine.UI;
 
 public class WindowBase : WindowBehaviour
 {
+    //创建这3个list是因为这三个UI都有事件监听
     private List<Button> mAllButtonList = new List<Button>();//所有Button列表
     private List<Toggle> mToggleList = new List<Toggle>();//所有的Toggle列表
     private List<InputField> mInputList = new List<InputField>();//所有的输入框列表
@@ -52,9 +53,11 @@ public class WindowBase : WindowBehaviour
     public override void OnDestroy()
     {
         base.OnDestroy();
+        //清空UI事件
         RemoveAllButtonListener();
         RemoveAllToggleListener();
         RemoveAllInputListener();
+        //清空UI列表
         mAllButtonList.Clear();
         mToggleList.Clear();
         mInputList.Clear();
@@ -110,6 +113,11 @@ public class WindowBase : WindowBehaviour
         mUIMask.alpha = isVisble ? 1 : 0;
     }
     #region 事件管理
+    /// <summary>
+    /// 给按钮绑定点击回调，并把按钮记下来，方便窗口销毁时统一清理。
+    /// </summary>
+    /// <param name="btn"></param>
+    /// <param name="action"></param>
     public void AddButtonClickListener(Button btn, UnityAction action)
     {
         if (btn != null)
@@ -123,14 +131,21 @@ public class WindowBase : WindowBehaviour
 
         }
     }
+    /// <summary>
+    /// 先记录控件，再替换旧的运行时监听。
+    /// </summary>
+    /// <param name="toggle"></param>
+    /// <param name="action"></param>
     public void AddToggleClickListener(Toggle toggle, UnityAction<bool, Toggle> action)
     {
+        //先把 Toggle 记下来
         if (toggle != null)
         {
             if (!mToggleList.Contains(toggle))
             {
                 mToggleList.Add(toggle);
             }
+            //onValueChanged 可以读作 “当值发生变化时”
             toggle.onValueChanged.RemoveAllListeners();
             toggle.onValueChanged.AddListener((isOn) =>
             {
@@ -139,6 +154,12 @@ public class WindowBase : WindowBehaviour
 
         }
     }
+    /// <summary>
+    /// 给输入框绑定两个回调，并记住这个输入框，方便窗口销毁时清理。
+    /// </summary>
+    /// <param name="input"></param>
+    /// <param name="onChangeAction"></param>
+    /// <param name="endAction"></param>
     public void AddInputFieldListener(InputField input, UnityAction<string> onChangeAction, UnityAction<string> endAction)
     {
         if (input != null)
@@ -147,8 +168,10 @@ public class WindowBase : WindowBehaviour
             {
                 mInputList.Add(input);
             }
+            
             input.onValueChanged.RemoveAllListeners();
             input.onEndEdit.RemoveAllListeners();
+            
             input.onValueChanged.AddListener(onChangeAction);
             input.onEndEdit.AddListener(endAction);
         }
